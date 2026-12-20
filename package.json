@@ -1,0 +1,16 @@
+{
+  "name": "metube",
+  "version": "1.0.0",
+  "description": "a youtube clone created while learning backend",
+  "keywords": [
+    "javascript",
+    "youtube"
+  ],
+  "license": "ISC",
+  "author": "shreshtha agarwal",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
