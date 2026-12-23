@@ -2,6 +2,7 @@ import { ApiError } from "../utils/ApiError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import {User} from "../models/user.model.js";
 import { uploadOnCloudinary } from "../utils/cloudinary.js";
+import { ApiResponse } from "../utils/ApiResponse.js";
 
 const registerUser = asyncHandler(async (req,res)=>{
     // get user details from frontend
@@ -42,7 +43,28 @@ const registerUser = asyncHandler(async (req,res)=>{
 
    const avatr =  await uploadOnCloudinary(avatarLocalPath)
    const coverImage = await uploadOnCloudinary(coverImageLocalPath)
-   
+
+   if(!avatr) {
+    throw new ApiError(400,"avatr is required ")
+
+   }
+   const user = await User.create({
+        fullName,
+        avatar: avatr.url,
+        coverimage: coverImage?.url||"",
+        email,
+        password,
+        username:username.toLowerCase()
+
+   })
+   const createduser = await User.findByeId(user._id).select("-password -refreshToken")
+
+   if(!createduser){
+    throw new ApiError(500,"SOMETHING WENT WRONG WHILE REGISTERING THE USER ")                                   
+   }
+   return res.status(201).json(
+    new ApiResponse(200,createduser,"user registered successfully")
+   )
 
 
 
