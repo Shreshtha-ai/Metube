@@ -80,5 +80,15 @@ const registerUser = asyncHandler(async (req,res)=>{
     
 })
 
+const loginUser = asyncHandler(async(req,res)=>{
+    //req->data from body
+    //check if it correct from db find the user
+    //if it is  correct grant it refresh and access token 
+    //send cookies
 
-export {registerUser}
+    const {email,username,password} = req.body
+
+})
+
+
+export {registerUser,loginUser,}
