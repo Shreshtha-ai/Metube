@@ -51,13 +51,13 @@ const registerUser = asyncHandler(async (req,res)=>{
    const user = await User.create({
         fullName,
         avatar: avatr.url,
-        coverimage: coverImage?.url||"",
+        coverImage: coverImage?.url||"",
         email,
         password,
         username:username.toLowerCase()
 
    })
-   const createduser = await User.findByeId(user._id).select("-password -refreshToken")
+   const createduser = await User.findById(user._id).select("-password -refreshToken")
 
    if(!createduser){
     throw new ApiError(500,"SOMETHING WENT WRONG WHILE REGISTERING THE USER ")                                   
