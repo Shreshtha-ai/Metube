@@ -132,4 +132,8 @@ dist
 # SvelteKit build / generate output
 .svelte-kit
 
+#postman files 
+.postman
+postman
+
 # End of https://www.toptal.com/developers/gitignore/api/node
