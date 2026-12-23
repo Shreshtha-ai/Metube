@@ -122,6 +122,26 @@ const loginUser = asyncHandler(async(req,res)=>{
     //generating access and refresh token 
     const {accessToken, refreshToken} = await generateAccessAndRefreshToken (user._id)
 
+    const loggedInUser = await User.findById(user._id).select("-password -refreshToken")
+
+    const option = {
+        httpOnly: true,
+        secure: true
+    }
+
+    return  res.status(200)
+    .cookie("accesToken",accessToken, option)
+    .cookie("refreshToken",refreshToken,option)
+    .json(
+        new ApiResponse(
+            200,
+            {
+                user: loggedInUser,accessToken,refreshToken
+            },
+            "user logged in successfully"
+        )
+    )
+
 
 })
 
