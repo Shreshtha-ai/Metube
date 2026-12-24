@@ -220,4 +220,4 @@ const refreshAccessToken = asyncHandler(async(req,res)=>{
 
 })
 
-export {registerUser,loginUser,logoutuser}
+export {registerUser,loginUser,logoutuser,refreshAccessToken}
